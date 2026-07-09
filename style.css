@@ -1,0 +1,378 @@
+/* ScrumBuddy Legal — style.css
+   Material Design 3 palette, mobile-first, WCAG 2.1 AA */
+
+/* ─── Custom Properties ─────────────────────────────────────────────────── */
+:root {
+  --color-primary:       #006399;
+  --color-primary-dark:  #004a73;
+  --color-surface:       #F5F5F5;
+  --color-on-surface:    #1C1B1F;
+  --color-on-surface-muted: #49454F;
+  --color-surface-variant: #E7E0EC;
+  --color-outline:       #79747E;
+  --color-link:          #006399;
+  --color-link-hover:    #004a73;
+  --color-row-alt:       #EEEEF4;
+  --color-card-bg:       #FFFFFF;
+  --color-card-border:   #CAC4D0;
+
+  --font-stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                Roboto, Helvetica, Arial, sans-serif;
+
+  --max-width: 720px;
+  --radius:    8px;
+}
+
+/* ─── Reset & Base ──────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-stack);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ─── Layout Container ──────────────────────────────────────────────────── */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ─── Site Header ───────────────────────────────────────────────────────── */
+.site-header {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 24px 16px;
+}
+
+.site-header .container { display: flex; align-items: center; gap: 12px; }
+
+.site-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.site-header .tagline {
+  font-size: 0.875rem;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+/* ─── Breadcrumb / Nav ──────────────────────────────────────────────────── */
+.breadcrumb {
+  font-size: 0.875rem;
+  color: var(--color-on-surface-muted);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-card-border);
+  margin-bottom: 24px;
+}
+
+.breadcrumb a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover { text-decoration: underline; }
+
+.breadcrumb span { margin: 0 6px; }
+
+/* ─── Main Content ──────────────────────────────────────────────────────── */
+main { padding: 32px 0 48px; }
+
+/* ─── Page Title ────────────────────────────────────────────────────────── */
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-on-surface);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.last-updated {
+  font-size: 0.875rem;
+  color: var(--color-on-surface-muted);
+  margin-bottom: 32px;
+}
+
+/* ─── Section Headings ──────────────────────────────────────────────────── */
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 40px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--color-surface-variant);
+}
+
+h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  margin: 24px 0 8px;
+}
+
+/* ─── Body Text ─────────────────────────────────────────────────────────── */
+p { margin-bottom: 14px; }
+
+strong { font-weight: 700; }
+
+em { font-style: italic; }
+
+/* ─── Links ─────────────────────────────────────────────────────────────── */
+a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover { color: var(--color-link-hover); }
+
+a:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ─── Lists ─────────────────────────────────────────────────────────────── */
+ul, ol {
+  margin: 8px 0 16px 24px;
+}
+
+li { margin-bottom: 6px; }
+
+/* ─── Tables ────────────────────────────────────────────────────────────── */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 16px 0 24px;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: var(--color-card-bg);
+}
+
+thead th {
+  background: var(--color-primary);
+  color: #fff;
+  text-align: left;
+  padding: 10px 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--color-card-border);
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) td { background: var(--color-row-alt); }
+
+tbody tr:last-child td { border-bottom: none; }
+
+tbody tr:hover td { background: #DDE8F0; }
+
+/* ─── Horizontal Rule ───────────────────────────────────────────────────── */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-card-border);
+  margin: 32px 0;
+}
+
+/* ─── Index Cards (landing page) ───────────────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 32px 0;
+}
+
+.card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-decoration: none;
+  color: var(--color-on-surface);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+  color: var(--color-on-surface);
+  text-decoration: none;
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.card-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.card-desc {
+  font-size: 0.875rem;
+  color: var(--color-on-surface-muted);
+  line-height: 1.5;
+}
+
+/* ─── Back-to-top / back nav ────────────────────────────────────────────── */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-link);
+  text-decoration: none;
+  padding: 6px 12px;
+  border: 1px solid var(--color-link);
+  border-radius: 20px;
+  margin: 16px 0;
+  transition: background 0.12s;
+}
+
+.nav-link:hover {
+  background: #E3F2FB;
+  text-decoration: none;
+}
+
+.nav-link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ─── Footer ────────────────────────────────────────────────────────────── */
+footer {
+  background: var(--color-on-surface);
+  color: #E6E1E5;
+  text-align: center;
+  padding: 20px 16px;
+  font-size: 0.8125rem;
+}
+
+footer a { color: #90CAF9; }
+
+/* ─── Contact Buttons ───────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: var(--font-stack);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  margin-bottom: 14px;
+}
+
+.contact-section {
+  background: var(--color-card-bg);
+  border-top: 1px solid var(--color-card-border);
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.contact-section h3 {
+  margin-top: 0;
+  color: var(--color-primary);
+  font-size: 1.1rem;
+}
+
+.contact-section p {
+  color: var(--color-on-surface-muted);
+  font-size: 0.9375rem;
+}
+
+.contact-section .button-group {
+  justify-content: center;
+}
+
+/* ─── Responsive: Mobile (<600px) ──────────────────────────────────────── */
+@media (max-width: 599px) {
+  .page-title { font-size: 1.4rem; }
+
+  h2 { font-size: 1.1rem; }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  thead th, tbody td {
+    padding: 8px 10px;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ─── Print ──────────────────────────────────────────────────────────────── */
+@media print {
+  * {
+    color: #000 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a { text-decoration: underline; color: #000 !important; }
+
+  .site-header, footer, .nav-link, .breadcrumb { display: none; }
+
+  table { border: 1px solid #000; }
+
+  thead th { background: #eee !important; color: #000 !important; border: 1px solid #000; }
+
+  tbody td { border: 1px solid #ccc; }
+
+  h2 { border-bottom: 1px solid #000; color: #000 !important; }
+
+  @page { margin: 2cm; }
+}
