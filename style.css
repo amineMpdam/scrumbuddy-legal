@@ -3,24 +3,26 @@
 
 /* ─── Custom Properties ─────────────────────────────────────────────────── */
 :root {
-  --color-primary:       #006399;
-  --color-primary-dark:  #004a73;
-  --color-surface:       #F5F5F5;
-  --color-on-surface:    #1C1B1F;
-  --color-on-surface-muted: #49454F;
-  --color-surface-variant: #E7E0EC;
-  --color-outline:       #79747E;
-  --color-link:          #006399;
-  --color-link-hover:    #004a73;
-  --color-row-alt:       #EEEEF4;
-  --color-card-bg:       #FFFFFF;
-  --color-card-border:   #CAC4D0;
+  --color-primary: #3f8ecf;
+  --color-primary-dark: #2b6ea8;
+  --color-surface: #f2f8ff;
+  --color-on-surface: #1d2733;
+  --color-on-surface-muted: #4e5f73;
+  --color-surface-variant: #d8e8f8;
+  --color-outline: #a6bed4;
+  --color-link: #2e79b8;
+  --color-link-hover: #215a88;
+  --color-row-alt: #eef5fc;
+  --color-card-bg: #ffffff;
+  --color-card-border: #c8dcec;
+  --gradient-hero: linear-gradient(135deg, #dff1ff 0%, #eaf7ff 42%, #f7fbff 100%);
+  --gradient-header: linear-gradient(135deg, #63a6dc 0%, #4f8fc7 55%, #3e79ad 100%);
+  --hero-shadow: 0 10px 32px rgba(36, 83, 124, 0.14);
 
-  --font-stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-                Roboto, Helvetica, Arial, sans-serif;
+  --font-stack: "Avenir Next", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
 
-  --max-width: 720px;
-  --radius:    8px;
+  --max-width: 860px;
+  --radius: 16px;
 }
 
 /* ─── Reset & Base ──────────────────────────────────────────────────────── */
@@ -30,7 +32,7 @@ html { font-size: 16px; scroll-behavior: smooth; }
 
 body {
   font-family: var(--font-stack);
-  background: var(--color-surface);
+  background: var(--gradient-hero);
   color: var(--color-on-surface);
   line-height: 1.6;
   min-height: 100vh;
@@ -45,9 +47,10 @@ body {
 
 /* ─── Site Header ───────────────────────────────────────────────────────── */
 .site-header {
-  background: var(--color-primary);
+  background: var(--gradient-header);
   color: #fff;
-  padding: 24px 16px;
+  padding: 28px 16px;
+  box-shadow: var(--hero-shadow);
 }
 
 .site-header .container { display: flex; align-items: center; gap: 12px; }
@@ -59,9 +62,23 @@ body {
 }
 
 .site-header .tagline {
-  font-size: 0.875rem;
-  opacity: 0.85;
+  font-size: 0.925rem;
+  opacity: 0.94;
   margin-top: 2px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-mark .sprinty-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #ffe39a;
+  box-shadow: 0 0 0 4px rgba(255, 227, 154, 0.18);
 }
 
 /* ─── Breadcrumb / Nav ──────────────────────────────────────────────────── */
@@ -83,13 +100,21 @@ body {
 .breadcrumb span { margin: 0 6px; }
 
 /* ─── Main Content ──────────────────────────────────────────────────────── */
-main { padding: 32px 0 48px; }
+main { padding: 28px 0 52px; }
+
+.legal-panel {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgba(34, 66, 97, 0.08);
+  padding: 24px;
+}
 
 /* ─── Page Title ────────────────────────────────────────────────────────── */
 .page-title {
   font-size: 1.75rem;
   font-weight: 700;
-  color: var(--color-on-surface);
+  color: #233244;
   margin-bottom: 4px;
   line-height: 1.3;
 }
@@ -97,14 +122,39 @@ main { padding: 32px 0 48px; }
 .last-updated {
   font-size: 0.875rem;
   color: var(--color-on-surface-muted);
-  margin-bottom: 32px;
+  margin-bottom: 20px;
+}
+
+.legal-hero {
+  border: 1px solid var(--color-card-border);
+  background: linear-gradient(180deg, #f9fcff 0%, #f2f8ff 100%);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 0 0 24px;
+}
+
+.legal-hero p {
+  margin-bottom: 0;
+}
+
+.sprinty-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: #29435a;
+  background: #e6f3ff;
+  border: 1px solid #bfddf8;
 }
 
 /* ─── Section Headings ──────────────────────────────────────────────────── */
 h2 {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: #365a7a;
   margin: 40px 0 12px;
   padding-bottom: 6px;
   border-bottom: 2px solid var(--color-surface-variant);
@@ -211,7 +261,7 @@ hr {
 }
 
 .card:hover {
-  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  box-shadow: 0 8px 20px rgba(39, 84, 125, 0.16);
   transform: translateY(-2px);
   color: var(--color-on-surface);
   text-decoration: none;
@@ -230,7 +280,7 @@ hr {
 .card-title {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: #2f5f89;
 }
 
 .card-desc {
@@ -312,7 +362,7 @@ footer a { color: #90CAF9; }
 }
 
 .contact-section {
-  background: var(--color-card-bg);
+  background: #f9fcff;
   border-top: 1px solid var(--color-card-border);
   padding: 32px 16px;
   text-align: center;
@@ -335,6 +385,10 @@ footer a { color: #90CAF9; }
 
 /* ─── Responsive: Mobile (<600px) ──────────────────────────────────────── */
 @media (max-width: 599px) {
+  .legal-panel {
+    padding: 16px;
+  }
+
   .page-title { font-size: 1.4rem; }
 
   h2 { font-size: 1.1rem; }
